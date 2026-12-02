@@ -381,7 +381,7 @@
       <p class="page-label">Selected Work</p>
       <h1 class="page-title">PORT<span class="outline">FOLIO</span></h1>
       <div class="page-rule"></div>
-      <p class="page-desc">Photography for artists, couples, and events — plus the video and editing work alongside it. Pick a category to browse.</p>
+      <p class="page-desc" id="pageDesc">Photography for artists, couples, and events. Pick a category to browse.</p>
     </div>
   </header>
 
@@ -417,7 +417,7 @@
           </div>
         </a>
         <a class="cat-card" href="#portraits">
-          <div class="cat-media"><img src="concert_still_1.jpg" alt="Portraits" decoding="async"></div>
+          <div class="cat-media"><img src="spaceholder_2.jpg" alt="Portraits" decoding="async"></div>
           <div class="cat-shade"></div>
           <div class="cat-text">
             <span class="cat-title">Portraits</span>
@@ -543,19 +543,7 @@
           <p class="cat-section-sub">People, in their element</p>
         </div>
         <div class="portfolio-grid photo-grid">
-          <div class="portfolio-item" onclick="openLightbox(this.parentNode, 0)">
-            <div class="portfolio-thumb"><img src="concert_still_1.jpg" alt="Model Shoot" width="1080" height="1920" loading="lazy" decoding="async">
-              <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">MODEL SHOOT</span></div>
-            </div>
-            <div class="portfolio-meta"><span class="meta-title">Model Shoot</span><span class="meta-tag">Photography</span></div>
-          </div>
-          <div class="portfolio-item wide" onclick="openLightbox(this.parentNode, 1)">
-            <div class="portfolio-thumb"><img src="concert_still_2.jpg" alt="Model Shoot" width="1920" height="1080" loading="lazy" decoding="async">
-              <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">MODEL SHOOT</span></div>
-            </div>
-            <div class="portfolio-meta"><span class="meta-title">Model Shoot</span><span class="meta-tag">Photography</span></div>
-          </div>
-          <div class="portfolio-item wide" onclick="openLightbox(this.parentNode, 2)">
+          <div class="portfolio-item wide" onclick="openLightbox(this.parentNode, 0)">
             <div class="portfolio-thumb"><img src="spaceholder_2.jpg" alt="Spaceholder Awards" width="1920" height="1080" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">SPACEHOLDER AWARDS</span></div>
             </div>
@@ -694,6 +682,11 @@
 
     // VIEWS — every category and tab has its own link, e.g. portfolio.html#couples
     var CATS = ['live-music', 'couples', 'portraits', 'landscape-wildlife'];
+    var DESCS = {
+      photography: 'Photography for artists, couples, and events. Pick a category to browse.',
+      videography: 'Cinematic video for artists, brands, events, and nonprofits — shot, edited, and color graded start to finish.',
+      editing: 'Post-production for music videos, brand reels, documentaries, and events — cut, color, and sound handled start to finish.'
+    };
     function route() {
       var h = (location.hash || '#photography').slice(1);
       var tab = (h === 'videography' || h === 'editing') ? h : 'photography';
@@ -701,6 +694,7 @@
       document.querySelectorAll('.filter-btn').forEach(function(b) {
         b.classList.toggle('active', b.dataset.tab === tab);
       });
+      document.getElementById('pageDesc').textContent = DESCS[tab];
       document.getElementById('view-photography').hidden = tab !== 'photography';
       document.getElementById('view-videography').hidden = tab !== 'videography';
       document.getElementById('view-editing').hidden = tab !== 'editing';
