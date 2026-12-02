@@ -241,6 +241,24 @@
     .meta-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--silver-dim); white-space: nowrap; margin-left: 12px; }
     .portfolio-empty { padding: 80px 0; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--silver-dim); }
 
+    /* ═══ PHOTO GRID — verticals 1 column, horizontals 2 columns ═══ */
+    .photo-grid {
+      display: grid; columns: auto; grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 4px; column-gap: 16px; grid-auto-flow: row dense;
+    }
+    .photo-grid .portfolio-item { margin-bottom: 0; align-self: start; }
+    .photo-grid .portfolio-item.wide { grid-column: span 2; }
+    .photo-grid .portfolio-thumb img { height: auto; }
+
+    /* ═══ DESKTOP: cards visible without scrolling ═══ */
+    @media (min-width: 769px) {
+      .page-header { padding: 104px 64px 30px; }
+      .page-title { font-size: clamp(56px, 7.5vw, 104px); }
+      .page-rule { margin: 18px 0; }
+      .portfolio-section { padding-top: 28px; }
+      .cat-card { aspect-ratio: auto; height: clamp(260px, calc(100vh - 440px), 480px); }
+    }
+
     /* ═══ LIGHTBOX ═══ */
     .lightbox { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; }
     .lightbox.open { display: flex; }
@@ -297,6 +315,7 @@
     @media (max-width: 900px) {
       .cat-grid { grid-template-columns: repeat(2, 1fr); }
       .portfolio-grid { columns: 2; }
+      .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 768px) {
       .page-header { padding: 140px 24px 60px; }
@@ -316,6 +335,8 @@
     }
     @media (max-width: 520px) {
       .portfolio-grid { columns: 1; }
+      .photo-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; row-gap: 16px; }
+      .photo-grid .portfolio-item.wide { grid-column: span 1; }
     }
   </style>
 </head>
@@ -408,33 +429,33 @@
           <h2 class="cat-section-title">Live Music</h2>
           <p class="cat-section-sub">Artists, bands, and concerts</p>
         </div>
-        <div class="portfolio-grid">
+        <div class="portfolio-grid photo-grid">
           <div class="portfolio-item" onclick="openLightbox(this.parentNode, 0)">
-            <div class="portfolio-thumb"><img src="dogtown_2.jpg" alt="Dogtown" loading="lazy" decoding="async">
+            <div class="portfolio-thumb"><img src="dogtown_2.jpg" alt="Dogtown" width="1080" height="1920" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">DOGTOWN</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Dogtown</span><span class="meta-tag">Photography</span></div>
           </div>
           <div class="portfolio-item" onclick="openLightbox(this.parentNode, 1)">
-            <div class="portfolio-thumb"><img src="shrine_1.jpg" alt="Live at The Shrine" loading="lazy" decoding="async">
+            <div class="portfolio-thumb"><img src="shrine_1.jpg" alt="Live at The Shrine" width="1080" height="1920" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">LIVE AT THE SHRINE</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Live at The Shrine</span><span class="meta-tag">Photography</span></div>
           </div>
           <div class="portfolio-item" onclick="openLightbox(this.parentNode, 2)">
-            <div class="portfolio-thumb"><img src="dogtown_1.jpg" alt="Dogtown" loading="lazy" decoding="async">
+            <div class="portfolio-thumb"><img src="dogtown_1.jpg" alt="Dogtown" width="1080" height="1920" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">DOGTOWN</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Dogtown</span><span class="meta-tag">Photography</span></div>
           </div>
-          <div class="portfolio-item" onclick="openLightbox(this.parentNode, 3)">
-            <div class="portfolio-thumb"><img src="father_sun_1.jpg" alt="Father Sun" loading="lazy" decoding="async">
+          <div class="portfolio-item wide" onclick="openLightbox(this.parentNode, 3)">
+            <div class="portfolio-thumb"><img src="father_sun_1.jpg" alt="Father Sun" width="1920" height="1080" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">FATHER SUN</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Father Sun</span><span class="meta-tag">Photography</span></div>
           </div>
           <div class="portfolio-item" onclick="openLightbox(this.parentNode, 4)">
-            <div class="portfolio-thumb"><img src="shrine_2.jpg" alt="Live at The Shrine" loading="lazy" decoding="async">
+            <div class="portfolio-thumb"><img src="shrine_2.jpg" alt="Live at The Shrine" width="1080" height="1920" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">LIVE AT THE SHRINE</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Live at The Shrine</span><span class="meta-tag">Photography</span></div>
@@ -447,57 +468,57 @@
           <h2 class="cat-section-title">Couples</h2>
           <p class="cat-section-sub">Couples sessions and weddings</p>
         </div>
-        <div class="portfolio-grid">
+        <div class="portfolio-grid photo-grid">
           <div class="portfolio-item" onclick="openLightbox(this.parentNode, 0)">
-            <div class="portfolio-thumb"><img src="couples_photo_1.jpg" alt="The Visit" loading="lazy" decoding="async">
+            <div class="portfolio-thumb"><img src="couples_photo_1.jpg" alt="The Visit" width="1718" height="2576" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">THE VISIT</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">The Visit</span><span class="meta-tag">Photography</span></div>
           </div>
           <div class="portfolio-item" onclick="openLightbox(this.parentNode, 1)">
-            <div class="portfolio-thumb"><img src="couples_photo_2.jpg" alt="The Visit" loading="lazy" decoding="async">
+            <div class="portfolio-thumb"><img src="couples_photo_2.jpg" alt="The Visit" width="1717" height="2576" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">THE VISIT</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">The Visit</span><span class="meta-tag">Photography</span></div>
           </div>
-          <div class="portfolio-item" onclick="openLightbox(this.parentNode, 2)">
-            <div class="portfolio-thumb"><img src="wedding_1.jpg" alt="Wedding" loading="lazy" decoding="async">
+          <div class="portfolio-item wide" onclick="openLightbox(this.parentNode, 2)">
+            <div class="portfolio-thumb"><img src="wedding_1.jpg" alt="Wedding" width="5041" height="3361" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">WEDDING</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Wedding</span><span class="meta-tag">Photography</span></div>
           </div>
           <div class="portfolio-item" onclick="openLightbox(this.parentNode, 3)">
-            <div class="portfolio-thumb"><img src="couples_photo_3.jpg" alt="The Visit" loading="lazy" decoding="async">
+            <div class="portfolio-thumb"><img src="couples_photo_3.jpg" alt="The Visit" width="1718" height="2576" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">THE VISIT</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">The Visit</span><span class="meta-tag">Photography</span></div>
           </div>
           <div class="portfolio-item" onclick="openLightbox(this.parentNode, 4)">
-            <div class="portfolio-thumb"><img src="couples_photo_4.jpg" alt="The Visit" loading="lazy" decoding="async">
+            <div class="portfolio-thumb"><img src="couples_photo_4.jpg" alt="The Visit" width="1718" height="2576" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">THE VISIT</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">The Visit</span><span class="meta-tag">Photography</span></div>
           </div>
           <div class="portfolio-item" onclick="openLightbox(this.parentNode, 5)">
-            <div class="portfolio-thumb"><img src="wedding_2.jpg" alt="Wedding" loading="lazy" decoding="async">
+            <div class="portfolio-thumb"><img src="wedding_2.jpg" alt="Wedding" width="2620" height="3930" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">WEDDING</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Wedding</span><span class="meta-tag">Photography</span></div>
           </div>
-          <div class="portfolio-item" onclick="openLightbox(this.parentNode, 6)">
-            <div class="portfolio-thumb"><img src="wedding_3.jpg" alt="Wedding" loading="lazy" decoding="async">
+          <div class="portfolio-item wide" onclick="openLightbox(this.parentNode, 6)">
+            <div class="portfolio-thumb"><img src="wedding_3.jpg" alt="Wedding" width="1920" height="1080" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">WEDDING</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Wedding</span><span class="meta-tag">Photography</span></div>
           </div>
-          <div class="portfolio-item" onclick="openLightbox(this.parentNode, 7)">
-            <div class="portfolio-thumb"><img src="wedding_4.jpg" alt="Wedding" loading="lazy" decoding="async">
+          <div class="portfolio-item wide" onclick="openLightbox(this.parentNode, 7)">
+            <div class="portfolio-thumb"><img src="wedding_4.jpg" alt="Wedding" width="1920" height="1080" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">WEDDING</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Wedding</span><span class="meta-tag">Photography</span></div>
           </div>
-          <div class="portfolio-item" onclick="openLightbox(this.parentNode, 8)">
-            <div class="portfolio-thumb"><img src="wedding_5.jpg" alt="Wedding" loading="lazy" decoding="async">
+          <div class="portfolio-item wide" onclick="openLightbox(this.parentNode, 8)">
+            <div class="portfolio-thumb"><img src="wedding_5.jpg" alt="Wedding" width="1920" height="1080" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">WEDDING</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Wedding</span><span class="meta-tag">Photography</span></div>
@@ -510,21 +531,21 @@
           <h2 class="cat-section-title">Portraits</h2>
           <p class="cat-section-sub">People, in their element</p>
         </div>
-        <div class="portfolio-grid">
+        <div class="portfolio-grid photo-grid">
           <div class="portfolio-item" onclick="openLightbox(this.parentNode, 0)">
-            <div class="portfolio-thumb"><img src="concert_still_1.jpg" alt="Model Shoot" loading="lazy" decoding="async">
+            <div class="portfolio-thumb"><img src="concert_still_1.jpg" alt="Model Shoot" width="1080" height="1920" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">MODEL SHOOT</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Model Shoot</span><span class="meta-tag">Photography</span></div>
           </div>
-          <div class="portfolio-item" onclick="openLightbox(this.parentNode, 1)">
-            <div class="portfolio-thumb"><img src="concert_still_2.jpg" alt="Model Shoot" loading="lazy" decoding="async">
+          <div class="portfolio-item wide" onclick="openLightbox(this.parentNode, 1)">
+            <div class="portfolio-thumb"><img src="concert_still_2.jpg" alt="Model Shoot" width="1920" height="1080" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">MODEL SHOOT</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Model Shoot</span><span class="meta-tag">Photography</span></div>
           </div>
-          <div class="portfolio-item" onclick="openLightbox(this.parentNode, 2)">
-            <div class="portfolio-thumb"><img src="spaceholder_2.jpg" alt="Spaceholder Awards" loading="lazy" decoding="async">
+          <div class="portfolio-item wide" onclick="openLightbox(this.parentNode, 2)">
+            <div class="portfolio-thumb"><img src="spaceholder_2.jpg" alt="Spaceholder Awards" width="1920" height="1080" loading="lazy" decoding="async">
               <div class="portfolio-overlay"><span class="overlay-category">Photography</span><span class="overlay-title">SPACEHOLDER AWARDS</span></div>
             </div>
             <div class="portfolio-meta"><span class="meta-title">Spaceholder Awards</span><span class="meta-tag">Photography</span></div>
@@ -678,8 +699,23 @@
         document.querySelector('.filter-bar').scrollIntoView({ block: 'start' });
       }
     }
-    window.addEventListener('hashchange', route);
-    route();
+    function packGrids() {
+      document.querySelectorAll('.photo-grid').forEach(function(grid) {
+        if (!grid.offsetParent) return;
+        var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+        grid.querySelectorAll('.portfolio-item').forEach(function(it) {
+          var img = it.querySelector('img');
+          if (img.naturalWidth) it.classList.toggle('wide', img.naturalWidth / img.naturalHeight > 1.2);
+          it.style.gridRowEnd = 'auto';
+          if (cols === 1) return;
+          it.style.gridRowEnd = 'span ' + Math.ceil((it.offsetHeight + 16) / 4);
+        });
+      });
+    }
+    window.addEventListener('hashchange', function() { route(); packGrids(); });
+    window.addEventListener('resize', packGrids);
+    document.querySelectorAll('.photo-grid img').forEach(function(img) { img.addEventListener('load', packGrids); });
+    route(); packGrids();
 
     // LIGHTBOX — arrows, keyboard, swipe within the open category
     var lbList = [], lbIdx = 0;
