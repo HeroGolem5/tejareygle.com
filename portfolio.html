@@ -250,13 +250,24 @@
     .photo-grid .portfolio-item.wide { grid-column: span 2; }
     .photo-grid .portfolio-thumb img { height: auto; }
 
-    /* ═══ DESKTOP: cards visible without scrolling ═══ */
+    /* ═══ DESKTOP: cards are the focus — big, and fully on screen ═══ */
     @media (min-width: 769px) {
-      .page-header { padding: 104px 64px 30px; }
-      .page-title { font-size: clamp(56px, 7.5vw, 104px); }
-      .page-rule { margin: 18px 0; }
-      .portfolio-section { padding-top: 28px; }
-      .cat-card { aspect-ratio: auto; height: clamp(260px, calc(100vh - 440px), 480px); }
+      .page-header { padding: 92px 64px 18px; }
+      .page-header-inner { max-width: 1360px; }
+      .page-label { margin-bottom: 8px; }
+      .page-title { font-size: clamp(48px, 5vw, 76px); }
+      .page-rule { display: none; }
+      .page-desc { margin-top: 12px; max-width: 640px; }
+      .filter-bar { max-width: calc(1360px + 128px); }
+      .portfolio-section { padding-top: 24px; }
+      .portfolio-inner { max-width: 1360px; }
+      .portfolio-inner .cat-section, #view-videography, #view-editing { max-width: 1160px; margin: 0 auto; }
+      .cat-grid { container-type: inline-size; gap: 18px; }
+      .cat-card { aspect-ratio: auto; height: clamp(300px, calc(100vh - 362px), 640px); }
+      @supports (height: 1cqi) {
+        .cat-card { height: clamp(300px, min(calc(100vh - 362px), 44cqi), 640px); }
+      }
+      .cat-title { font-size: clamp(30px, 2.8vw, 44px); }
     }
 
     /* ═══ LIGHTBOX ═══ */
