@@ -590,6 +590,9 @@
     .package-card.featured { border-color: var(--gold); }
     .package-card.featured::before { background: var(--gold); color: var(--gold-ink); }
     .pkg-price { color: var(--white); }
+    .packages-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .packages-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1000px) { .packages-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .pkg-price span { margin-left: 4px; }
     .package-card:hover .pkg-book, .pkg-book:hover { border-color: var(--gold); color: var(--gold); }
     .estimate-note {
@@ -628,7 +631,7 @@
       .hero-cta { gap: 10px; }
       .hero-cta a { padding: 14px 18px; letter-spacing: 2px; white-space: nowrap; }
       .form-addons { grid-template-columns: 1fr; }
-      .packages-grid { grid-template-columns: minmax(0, 1fr); }
+      .packages-grid, .packages-grid.cols-3, .packages-grid.cols-4 { grid-template-columns: minmax(0, 1fr); }
       .package-card.full-width { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
       .package-card.full-width .pkg-features li { white-space: normal; }
       .package-card.full-width .pkg-book { width: 100%; }
@@ -718,7 +721,7 @@
       </div>
 
       <div id="tab-photo" class="tab-panel active">
-        <div class="packages-grid">
+        <div class="packages-grid cols-3">
           <div class="package-card" onclick="bookPackage('Photography — Standard ($150–300)')"><div class="pkg-name">Standard</div><div class="pkg-price">$150–300<span>est.</span></div><ul class="pkg-features"><li>2–4 hr shoot</li><li>10–20 edited photos</li><li>1–2 locations</li><li>Online delivery</li></ul><button class="pkg-book">Book This →</button></div>
           <div class="package-card featured" onclick="bookPackage('Photography — Premium ($300–500)')"><div class="pkg-name">Premium</div><div class="pkg-price">$300–500<span>est.</span></div><ul class="pkg-features"><li>5–6 hr shoot</li><li>20–50 edited photos</li><li>Multiple locations</li><li>Online delivery</li><li>Revisions as needed</li></ul><button class="pkg-book">Book This →</button></div>
           <div class="package-card" onclick="bookPackage('Photography — Full Day ($500+)')"><div class="pkg-name">Full Day</div><div class="pkg-price">$500+<span>est.</span></div><ul class="pkg-features"><li>6–8+ hr shoot</li><li>80+ edited photos</li><li>Multiple locations</li><li>Unlimited revisions</li></ul><button class="pkg-book">Book This →</button></div>
@@ -726,7 +729,7 @@
         </div>
       </div>
       <div id="tab-video" class="tab-panel">
-        <div class="packages-grid">
+        <div class="packages-grid cols-4">
           <div class="package-card" onclick="bookPackage('Videography — Short-Form ($150–300)')"><div class="pkg-name">Short-Form</div><div class="pkg-price">$150–300<span>est.</span></div><ul class="pkg-features"><li>1–2 hr shoot</li><li>1 video up to 90 sec</li><li>Color graded</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
           <div class="package-card featured" onclick="bookPackage('Videography — Standard ($300–500)')"><div class="pkg-name">Standard</div><div class="pkg-price">$300–500<span>est.</span></div><ul class="pkg-features"><li>2–3 hr shoot</li><li>Full post-production</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
           <div class="package-card" onclick="bookPackage('Videography — Premium ($500–999)')"><div class="pkg-name">Premium</div><div class="pkg-price">$500–999<span>est.</span></div><ul class="pkg-features"><li>Half day shoot</li><li>Full post-production</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
@@ -735,7 +738,7 @@
         </div>
       </div>
       <div id="tab-combo" class="tab-panel">
-        <div class="packages-grid">
+        <div class="packages-grid cols-4">
           <div class="package-card" onclick="bookPackage('Photo + Video — Standard ($300–500)')"><div class="pkg-name">Standard</div><div class="pkg-price">$300–500<span>est.</span></div><ul class="pkg-features"><li>2–4 hr shoot</li><li>20 edited photos</li><li>1 short video</li><li>1 revision</li></ul><button class="pkg-book">Book This →</button></div>
           <div class="package-card featured" onclick="bookPackage('Photo + Video — Premium ($500–750)')"><div class="pkg-name">Premium</div><div class="pkg-price">$500–750<span>est.</span></div><ul class="pkg-features"><li>4–6 hr shoot</li><li>40+ edited photos</li><li>2–3 videos</li><li>Up to 3 revisions</li></ul><button class="pkg-book">Book This →</button></div>
           <div class="package-card" onclick="bookPackage('Photo + Video — Brand ($750–1,000)')"><div class="pkg-name">Brand</div><div class="pkg-price">$750–1,000<span>est.</span></div><ul class="pkg-features"><li>6–8 hr shoot</li><li>80+ edited photos</li><li>3+ videos</li><li>Unlimited revisions</li></ul><button class="pkg-book">Book This →</button></div>
@@ -744,7 +747,7 @@
         </div>
       </div>
       <div id="tab-editing" class="tab-panel">
-        <div class="packages-grid">
+        <div class="packages-grid cols-4">
           <div class="package-card" onclick="bookPackage('Editing — Quick Cut ($75–100)')"><div class="pkg-name">Quick Cut</div><div class="pkg-price">$75–100<span>est.</span></div><ul class="pkg-features"><li>Video under 2 min</li><li>Basic edit</li><li>48–72 hr turnaround</li></ul><button class="pkg-book">Book This →</button></div>
           <div class="package-card featured" onclick="bookPackage('Editing — Standard ($100–199)')"><div class="pkg-name">Standard</div><div class="pkg-price">$100–199<span>est.</span></div><ul class="pkg-features"><li>Video 2–5 min</li><li>Color grade + sound mix</li><li>Revisions included</li></ul><button class="pkg-book">Book This →</button></div>
           <div class="package-card" onclick="bookPackage('Editing — Advanced ($200–299)')"><div class="pkg-name">Advanced</div><div class="pkg-price">$200–299<span>est.</span></div><ul class="pkg-features"><li>Video 5–10 min</li><li>Full post-production</li><li>Revisions included</li></ul><button class="pkg-book">Book This →</button></div>
