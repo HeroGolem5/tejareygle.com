@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Teja Reygle — Videography & Photography</title>
+  <title>Teja Reygle — Photography & Videography</title>
+  <meta name="description" content="Teja Reygle — photographer for artists, couples, and events, with video and editing when the project calls for it. Based in Floyd, VA, available anywhere."/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500&family=Barlow+Condensed:wght@300;400;600&display=swap" rel="stylesheet"/>
   <style>
@@ -17,7 +18,11 @@
       --dark4:      #2e2e2e;
       --silver:     #d0d0d0;
       --silver-dim: #888888;
-      --white:      #f0f0f0;
+      --white:      #F5F0E8;
+      --gold:       #F2B64A;
+      --gold-hover: #F7C86E;
+      --gold-ink:   #1A1205;
+      --gold-wash:  rgba(242,182,74,0.10);
     }
 
     html { scroll-behavior: smooth; }
@@ -521,6 +526,113 @@
       .home-logo { left: 24px; top: 24px; font-size: 15px; }
 
     }
+
+    /* ═══ GOLDEN HOUR ACCENTS ═══ */
+    .sec-label, .page-label, .about-label { color: var(--gold); }
+    .home-logo:hover, .client-name:hover, .footer-links a:hover,
+    .nav-overlay-footer a:hover, .contact-item-val:hover { color: var(--gold); }
+    .nav-overlay-link:hover { color: var(--gold); -webkit-text-stroke-color: transparent; }
+    .hamburger-btn:hover { border-color: var(--gold); }
+    .btn-primary, .form-submit { background: var(--gold); color: var(--gold-ink); }
+    .btn-primary:hover, .form-submit:hover { background: var(--gold-hover); }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--white); }
+    .tab-btn.active, .filter-btn.active { color: var(--white); border-bottom-color: var(--gold); }
+    .tab-btn:hover, .filter-btn:hover { color: var(--gold); }
+    .scroll-line { background: linear-gradient(to bottom, var(--gold), transparent); }
+    @media (max-width: 768px) {
+      .nav-overlay-footer { flex-wrap: wrap; justify-content: center; gap: 14px 28px; padding: 0 24px; left: 0; right: 0; }
+      .nav-overlay-footer a { letter-spacing: 2px; }
+    }
+
+    .hero-video-tag { color: var(--gold); border-color: rgba(242,182,74,0.45); }
+
+    /* ═══ SLIDESHOW ═══ */
+    .slideshow {
+      position: relative; aspect-ratio: 2 / 3;
+      height: min(68vh, 720px); max-width: 100%;
+      margin: 0 auto; overflow: hidden;
+      background: var(--dark2); border: 1px solid var(--dark3);
+      touch-action: pan-y;
+    }
+    .slide-track {
+      display: flex; height: 100%;
+      transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+      will-change: transform;
+    }
+    .slide { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide-arrow {
+      position: absolute; top: 0; bottom: 0; width: 64px;
+      background: transparent; border: none; padding: 0; cursor: pointer;
+      color: rgba(245,240,232,0.9); font-size: 46px; line-height: 1;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s ease, color 0.2s; z-index: 2;
+    }
+    .slideshow:hover .slide-arrow, .slide-arrow:focus-visible { opacity: 1; }
+    .slide-arrow:hover { color: var(--gold); }
+    .slide-arrow.prev { left: 0; }
+    .slide-arrow.next { right: 0; }
+    @media (hover: none) { .slide-arrow { display: none; } }
+    .slide-dots {
+      position: absolute; bottom: 14px; left: 0; right: 0;
+      display: flex; justify-content: center; gap: 8px; z-index: 2;
+    }
+    .slide-dot {
+      width: 8px; height: 8px; border-radius: 50%; padding: 0;
+      background: rgba(245,240,232,0.4); border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .slide-dot.active { background: var(--gold); transform: scale(1.25); }
+    .slide-meta { max-width: 100%; margin: 0 auto; }
+
+    /* ═══ ESTIMATES ═══ */
+    .package-card:hover { border-color: var(--gold); }
+    .package-card.featured { border-color: var(--gold); }
+    .package-card.featured::before { background: var(--gold); color: var(--gold-ink); }
+    .pkg-price { color: var(--white); }
+    .pkg-price span { margin-left: 4px; }
+    .package-card:hover .pkg-book, .pkg-book:hover { border-color: var(--gold); color: var(--gold); }
+    .estimate-note {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--silver-dim);
+      margin-top: 14px;
+    }
+
+    /* ═══ ADD-ONS (no prices) ═══ */
+    .addon-item::after, .form-addon-item::after {
+      content: '+'; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px; color: var(--silver-dim); margin-left: 12px;
+    }
+    .addon-item.selected, .form-addon-item.selected { border-color: var(--gold); background: var(--gold-wash); }
+    .addon-item.selected::after, .form-addon-item.selected::after { content: '✓'; color: var(--gold); }
+    .addon-note { font-size: 13px; color: var(--silver-dim); margin-top: 14px; }
+    .addon-item span:only-child, .form-addon-item span:only-child {
+      font-family: 'Barlow', sans-serif; font-size: 13px; letter-spacing: 0; color: var(--silver-dim);
+    }
+    .addon-item.selected span:only-child, .form-addon-item.selected span:only-child { color: var(--white); }
+
+    /* ═══ REFERRAL ═══ */
+    .referral-line {
+      padding: 14px 18px; font-size: 13px; color: var(--silver);
+      border: 1px solid rgba(242,182,74,0.55); background: var(--gold-wash);
+    }
+    .referral-line strong { color: var(--gold); font-weight: 500; }
+
+    /* ═══ FORM ACCENTS ═══ */
+    .toggle-btn.active { border-color: var(--gold); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .consultation-note { border-left-color: var(--gold); }
+
+    @media (max-width: 768px) {
+      .slideshow { height: auto; width: 100%; }
+      .hero-cta { gap: 10px; }
+      .hero-cta a { padding: 14px 18px; letter-spacing: 2px; white-space: nowrap; }
+      .form-addons { grid-template-columns: 1fr; }
+      .packages-grid { grid-template-columns: minmax(0, 1fr); }
+      .package-card.full-width { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+      .package-card.full-width .pkg-features li { white-space: normal; }
+      .package-card.full-width .pkg-book { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -559,17 +671,27 @@
         <div class="hero-rule"></div>
         <p class="hero-desc">Videography, photography, and video editing. Cinematic work for brands, artists, and events — available anywhere.</p>
         <div class="hero-cta">
-          <a href="#contact"  class="btn-primary">Book a Project</a>
-          <a href="#services" class="btn-secondary">View Services</a>
+          <a href="portfolio.html" class="btn-primary">View Portfolio</a>
+          <a href="#contact"       class="btn-secondary">Book a Project</a>
         </div>
       </div>
       <div class="hero-video-panel">
-        <div class="recent-video-wrap">
-          <iframe src="https://www.youtube.com/embed/P5jH3FRa3L4" allowfullscreen></iframe>
+        <div class="slideshow" id="slideshow" aria-roledescription="carousel" aria-label="Latest project photos">
+          <div class="slide-track">
+              <img class="slide" src="couples_photo_1.jpg" alt="Couple on brick steps under string lights" decoding="async">
+              <img class="slide" src="couples_photo_2.jpg" alt="Couple watching the sunset at a train platform" decoding="async">
+              <img class="slide" src="couples_photo_3.jpg" alt="Couple in silhouette on a glass stairwell" decoding="async">
+              <img class="slide" src="couples_photo_4.jpg" alt="Couple walking through a white skybridge" decoding="async">
+          </div>
+          <button class="slide-arrow prev" aria-label="Previous photo">&#8249;</button>
+          <button class="slide-arrow next" aria-label="Next photo">&#8250;</button>
+          <div class="slide-dots"><button class="slide-dot active" aria-label="Photo 1"></button><button class="slide-dot" aria-label="Photo 2"></button><button class="slide-dot" aria-label="Photo 3"></button><button class="slide-dot" aria-label="Photo 4"></button></div>
         </div>
-        <div class="hero-video-tag">Latest Project</div>
-        <h3 class="hero-video-title">HOPE TO WALK</h3>
-        <p class="hero-video-desc">A short documentary following Hope To Walk — the only organization in the world providing completely free prosthetic legs to patients in Guatemala who can't access or afford care. The film walks through the leg-making process with an interview with the founder.</p>
+        <div class="slide-meta">
+          <div class="hero-video-tag">Latest Project</div>
+          <h3 class="hero-video-title">COUPLES SESSION</h3>
+          <p class="hero-video-desc">Candid couples photography built around real moments, not stiff poses — natural light, honest connection, and frames worth keeping.</p>
+        </div>
       </div>
     </div>
     <div class="hero-scroll">
@@ -585,75 +707,67 @@
         <p class="sec-label">Services & Pricing</p>
         <h2 class="sec-title">WHAT I OFFER</h2>
         <div class="sec-rule"></div>
-        <p>Every project is different. These packages are a starting point — reach out if you need something custom.</p>
+        <p>Every project is different. These are starting estimates — final pricing gets set on a quick call once I know what you need.</p>
       </div>
 
       <div class="services-tabs reveal">
-        <button class="tab-btn active"  onclick="switchTab('combo',   this)">Photo + Video</button>
-        <button class="tab-btn"         onclick="switchTab('video',   this)">Videography</button>
-        <button class="tab-btn"         onclick="switchTab('photo',   this)">Photography</button>
-        <button class="tab-btn"         onclick="switchTab('editing', this)">Editing</button>
-        <button class="tab-btn"         onclick="switchTab('events',  this)">Events</button>
+        <button class="tab-btn active" onclick="switchTab('photo', this)">Photography</button>
+        <button class="tab-btn" onclick="switchTab('video', this)">Videography</button>
+        <button class="tab-btn" onclick="switchTab('combo', this)">Photo + Video</button>
+        <button class="tab-btn" onclick="switchTab('editing', this)">Editing</button>
       </div>
 
-      <div id="tab-photo" class="tab-panel">
+      <div id="tab-photo" class="tab-panel active">
         <div class="packages-grid">
-          <div class="package-card" onclick="bookPackage('Photography — Basic ($150)')"><div class="pkg-name">Basic</div><div class="pkg-price">$150<span> flat</span></div><ul class="pkg-features"><li>1–2 hr shoot</li><li>25 edited photos</li><li>Online delivery</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card featured" onclick="bookPackage('Photography — Standard ($275)')"><div class="pkg-name">Standard</div><div class="pkg-price">$275<span> flat</span></div><ul class="pkg-features"><li>3–4 hr shoot</li><li>50 edited photos</li><li>2 locations</li><li>Online delivery</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card" onclick="bookPackage('Photography — Extended ($425)')"><div class="pkg-name">Extended</div><div class="pkg-price">$425<span> flat</span></div><ul class="pkg-features"><li>5–6 hr shoot</li><li>80+ edited photos</li><li>Multiple locations</li><li>Online delivery</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card" onclick="bookPackage('Photography — Full Day ($600)')"><div class="pkg-name">Full Day</div><div class="pkg-price">$600<span> flat</span></div><ul class="pkg-features"><li>8 hr shoot</li><li>120+ edited photos</li><li>Up to 2 locations</li><li>Online delivery</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card" onclick="bookPackage('Photography — Standard ($150–300)')"><div class="pkg-name">Standard</div><div class="pkg-price">$150–300<span>est.</span></div><ul class="pkg-features"><li>2–4 hr shoot</li><li>10–20 edited photos</li><li>1–2 locations</li><li>Online delivery</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card featured" onclick="bookPackage('Photography — Premium ($300–500)')"><div class="pkg-name">Premium</div><div class="pkg-price">$300–500<span>est.</span></div><ul class="pkg-features"><li>5–6 hr shoot</li><li>20–50 edited photos</li><li>Multiple locations</li><li>Online delivery</li><li>Revisions as needed</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card" onclick="bookPackage('Photography — Full Day ($500+)')"><div class="pkg-name">Full Day</div><div class="pkg-price">$500+<span>est.</span></div><ul class="pkg-features"><li>6–8+ hr shoot</li><li>80+ edited photos</li><li>Multiple locations</li><li>Unlimited revisions</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card" onclick="bookPackage('Photography — Wedding ($1,000+)')"><div class="pkg-name">Wedding</div><div class="pkg-price">$1,000+<span>est.</span></div><ul class="pkg-features"><li>Full day coverage</li><li>Full post-production</li><li>Online delivery</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card full-width" onclick="bookConsult()"><div><div class="pkg-name">Off The Ground Production</div><div class="pkg-price" style="font-size:28px;color:var(--silver-dim);">Let's Talk</div><ul class="pkg-features"><li>Full day production</li><li>Off The Ground crew + gear</li><li>Multiple cameras + angles</li><li>Aerial drone photos</li><li>Full post-production</li></ul><p class="otg-desc">Have a more specific project in mind? Do these packages not quite cover what you need? Give us a call.</p></div><button class="pkg-book">Book A Call →</button></div>
         </div>
       </div>
       <div id="tab-video" class="tab-panel">
         <div class="packages-grid">
-          <div class="package-card" onclick="bookPackage('Videography — Short-Form ($200)')"><div class="pkg-name">Short-Form</div><div class="pkg-price">$200<span> flat</span></div><ul class="pkg-features"><li>1–2 hr shoot</li><li>1 video up to 90 sec</li><li>Color graded</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card featured" onclick="bookPackage('Videography — Standard ($350)')"><div class="pkg-name">Standard</div><div class="pkg-price">$350<span> flat</span></div><ul class="pkg-features"><li>2–3 hr shoot</li><li>1 video up to 3 min</li><li>Full post-production</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card" onclick="bookPackage('Videography — Premium ($550)')"><div class="pkg-name">Premium</div><div class="pkg-price">$550<span> flat</span></div><ul class="pkg-features"><li>Half day shoot</li><li>1 video up to 6 min</li><li>Full post-production</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card" onclick="bookPackage('Videography — Brand Video ($900)')"><div class="pkg-name">Brand Video</div><div class="pkg-price">$900<span> flat</span></div><ul class="pkg-features"><li>Full day shoot</li><li>2 videos up to 10 min</li><li>Full post-production</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card featured full-width" onclick="bookConsult()"><div><div class="pkg-name">Off The Ground Production</div><div class="pkg-price" style="font-size:28px;color:var(--silver-dim);">Let's Talk</div><ul class="pkg-features"><li>Full day production</li><li>Off The Ground crew + gear</li><li>Multiple cameras</li><li>Drone footage</li><li>Full post-production</li></ul><p class="otg-desc">Have a more specific project in mind? Do these packages not quite cover what you need? Give us a call.</p></div><button class="pkg-book">Book A Call →</button></div>
+          <div class="package-card" onclick="bookPackage('Videography — Short-Form ($150–300)')"><div class="pkg-name">Short-Form</div><div class="pkg-price">$150–300<span>est.</span></div><ul class="pkg-features"><li>1–2 hr shoot</li><li>1 video up to 90 sec</li><li>Color graded</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card featured" onclick="bookPackage('Videography — Standard ($300–500)')"><div class="pkg-name">Standard</div><div class="pkg-price">$300–500<span>est.</span></div><ul class="pkg-features"><li>2–3 hr shoot</li><li>Full post-production</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card" onclick="bookPackage('Videography — Premium ($500–999)')"><div class="pkg-name">Premium</div><div class="pkg-price">$500–999<span>est.</span></div><ul class="pkg-features"><li>Half day shoot</li><li>Full post-production</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card" onclick="bookPackage('Videography — Brand Video ($999+)')"><div class="pkg-name">Brand Video</div><div class="pkg-price">$999+<span>est.</span></div><ul class="pkg-features"><li>Full day shoot</li><li>Full post-production</li><li>Licensed music</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card full-width" onclick="bookConsult()"><div><div class="pkg-name">Off The Ground Production</div><div class="pkg-price" style="font-size:28px;color:var(--silver-dim);">Let's Talk</div><ul class="pkg-features"><li>Full day production</li><li>Off The Ground crew + gear</li><li>Multiple cameras</li><li>Drone footage</li><li>Full post-production</li></ul><p class="otg-desc">Have a more specific project in mind? Do these packages not quite cover what you need? Give us a call.</p></div><button class="pkg-book">Book A Call →</button></div>
         </div>
       </div>
-      <div id="tab-combo" class="tab-panel active">
+      <div id="tab-combo" class="tab-panel">
         <div class="packages-grid">
-          <div class="package-card" onclick="bookPackage('Combo — Starter ($300)')"><div class="pkg-name">Starter</div><div class="pkg-price">$300<span> flat</span></div><ul class="pkg-features"><li>2 hr shoot</li><li>20 edited photos</li><li>1 short video (90 sec)</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card featured" onclick="bookPackage('Combo — Event ($500)')"><div class="pkg-name">Event</div><div class="pkg-price">$500<span> flat</span></div><ul class="pkg-features"><li>4 hr shoot</li><li>50 edited photos</li><li>1 video up to 3 min</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card" onclick="bookPackage('Combo — Business ($850)')"><div class="pkg-name">Business</div><div class="pkg-price">$850<span> flat</span></div><ul class="pkg-features"><li>Full day shoot</li><li>80+ edited photos</li><li>2 videos</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card" onclick="bookPackage('Combo — Premium Brand ($1,200)')"><div class="pkg-name">Premium Brand</div><div class="pkg-price">$1,200<span> flat</span></div><ul class="pkg-features"><li>Full day shoot</li><li>120+ edited photos</li><li>3 videos + reels</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card featured full-width" onclick="bookConsult()"><div><div class="pkg-name">Off The Ground Production</div><div class="pkg-price" style="font-size:28px;color:var(--silver-dim);">Let's Talk</div><ul class="pkg-features"><li>Full day production</li><li>Off The Ground crew + gear</li><li>Multiple cameras + drone</li><li>Photos + full video edit</li><li>Full post-production</li></ul><p class="otg-desc">Have a more specific project in mind? Do these packages not quite cover what you need? Give us a call.</p></div><button class="pkg-book">Book A Call →</button></div>
+          <div class="package-card" onclick="bookPackage('Photo + Video — Standard ($300–500)')"><div class="pkg-name">Standard</div><div class="pkg-price">$300–500<span>est.</span></div><ul class="pkg-features"><li>2–4 hr shoot</li><li>20 edited photos</li><li>1 short video</li><li>1 revision</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card featured" onclick="bookPackage('Photo + Video — Premium ($500–750)')"><div class="pkg-name">Premium</div><div class="pkg-price">$500–750<span>est.</span></div><ul class="pkg-features"><li>4–6 hr shoot</li><li>40+ edited photos</li><li>2–3 videos</li><li>Up to 3 revisions</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card" onclick="bookPackage('Photo + Video — Brand ($750–1,000)')"><div class="pkg-name">Brand</div><div class="pkg-price">$750–1,000<span>est.</span></div><ul class="pkg-features"><li>6–8 hr shoot</li><li>80+ edited photos</li><li>3+ videos</li><li>Unlimited revisions</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card" onclick="bookPackage('Photo + Video — Premium Brand ($1,000–1,500)')"><div class="pkg-name">Premium Brand</div><div class="pkg-price">$1,000–1,500<span>est.</span></div><ul class="pkg-features"><li>8+ hr shoot</li><li>100+ edited photos</li><li>5+ videos</li><li>Unlimited revisions</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card full-width" onclick="bookConsult()"><div><div class="pkg-name">Off The Ground Production</div><div class="pkg-price" style="font-size:28px;color:var(--silver-dim);">Let's Talk</div><ul class="pkg-features"><li>Full day production</li><li>Off The Ground crew + gear</li><li>Multiple cameras + drone</li><li>Photos + full video edit</li><li>Full post-production</li></ul><p class="otg-desc">Have a more specific project in mind? Do these packages not quite cover what you need? Give us a call.</p></div><button class="pkg-book">Book A Call →</button></div>
         </div>
       </div>
       <div id="tab-editing" class="tab-panel">
         <div class="packages-grid">
-          <div class="package-card" onclick="bookPackage('Editing — Quick Cut ($75)')"><div class="pkg-name">Quick Cut</div><div class="pkg-price">$75<span> flat</span></div><ul class="pkg-features"><li>Video under 2 min</li><li>Basic edit</li><li>48–72 hr turnaround</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card featured" onclick="bookPackage('Editing — Standard ($150)')"><div class="pkg-name">Standard</div><div class="pkg-price">$150<span> flat</span></div><ul class="pkg-features"><li>Video 2–5 min</li><li>Color grade + sound mix</li><li>Revisions included</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card" onclick="bookPackage('Editing — Advanced ($250)')"><div class="pkg-name">Advanced</div><div class="pkg-price">$250<span> flat</span></div><ul class="pkg-features"><li>Video 5–10 min</li><li>Full post-production</li><li>Revisions included</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card" onclick="bookPackage('Editing — Premium ($350+)')"><div class="pkg-name">Premium</div><div class="pkg-price">$350+<span> flat</span></div><ul class="pkg-features"><li>Music video / wedding</li><li>Long-form content</li><li>Full post-production</li></ul><button class="pkg-book">Book This →</button></div>
-        </div>
-      </div>
-      <div id="tab-events" class="tab-panel">
-        <div class="packages-grid">
-          <div class="package-card" onclick="bookPackage('Event — Award Show / Ceremony ($325)')"><div class="pkg-name">Award Show / Ceremony</div><div class="pkg-price">$325<span> flat</span></div><ul class="pkg-features"><li>3–4 hrs</li><li>Photos + highlight reel</li><li>Full post-production</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card featured" onclick="bookPackage('Event — Wedding ($1,000)')"><div class="pkg-name">Wedding</div><div class="pkg-price">$1,000<span> flat</span></div><ul class="pkg-features"><li>Full day coverage</li><li>Photos + full video edit</li><li>Full post-production</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card" onclick="bookPackage('Event — Party / Social ($175)')"><div class="pkg-name">Party / Social</div><div class="pkg-price">$175<span> flat</span></div><ul class="pkg-features"><li>2–3 hrs</li><li>Photos only</li><li>40 edited photos</li></ul><button class="pkg-book">Book This →</button></div>
-          <div class="package-card" onclick="bookPackage('Event — Concert / Live Show ($275)')"><div class="pkg-name">Concert / Live Show</div><div class="pkg-price">$275<span> flat</span></div><ul class="pkg-features"><li>Full show coverage</li><li>Photos + short highlight</li><li>Color graded delivery</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card" onclick="bookPackage('Editing — Quick Cut ($75–100)')"><div class="pkg-name">Quick Cut</div><div class="pkg-price">$75–100<span>est.</span></div><ul class="pkg-features"><li>Video under 2 min</li><li>Basic edit</li><li>48–72 hr turnaround</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card featured" onclick="bookPackage('Editing — Standard ($100–199)')"><div class="pkg-name">Standard</div><div class="pkg-price">$100–199<span>est.</span></div><ul class="pkg-features"><li>Video 2–5 min</li><li>Color grade + sound mix</li><li>Revisions included</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card" onclick="bookPackage('Editing — Advanced ($200–299)')"><div class="pkg-name">Advanced</div><div class="pkg-price">$200–299<span>est.</span></div><ul class="pkg-features"><li>Video 5–10 min</li><li>Full post-production</li><li>Revisions included</li></ul><button class="pkg-book">Book This →</button></div>
+          <div class="package-card" onclick="bookPackage('Editing — Premium ($300–499)')"><div class="pkg-name">Premium</div><div class="pkg-price">$300–499<span>est.</span></div><ul class="pkg-features"><li>Music video / wedding</li><li>Long-form content</li><li>Full post-production</li></ul><button class="pkg-book">Book This →</button></div>
         </div>
       </div>
 
       <div class="reveal" style="margin-top:56px;">
         <p class="sec-label">Add-Ons</p>
         <div class="addons-grid">
-          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Rush Delivery (48hr) +$75"><span>Rush Delivery (48hr)</span><span>+$75</span></div>
-          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Extra Photos (per 20) +$50"><span>Extra Photos (per 20)</span><span>+$50</span></div>
-          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Vertical / Reels Cut +$50"><span>Vertical / Reels Cut</span><span>+$50</span></div>
-          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Same-Day Sneak Peek +$40"><span>Same-Day Sneak Peek</span><span>+$40</span></div>
-          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Additional Location +$75"><span>Additional Location</span><span>+$75</span></div>
-          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Licensed Music +$30"><span>Licensed Music</span><span>+$30</span></div>
+          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Rush Delivery (48hr)"><span>Rush Delivery (48hr)</span></div>
+          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Extra Photos"><span>Extra Photos</span></div>
+          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Vertical / Reels Cut"><span>Vertical / Reels Cut</span></div>
+          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Additional Location"><span>Additional Location</span></div>
+          <div class="addon-item" onclick="toggleAddon(this)" data-addon="Licensed Music"><span>Licensed Music</span></div>
         </div>
+        <p class="addon-note">Pick what you'd like added — we'll price each one together on your call.</p>
       </div>
 
       <div class="reveal" style="margin-top:16px;">
-        <div class="addon-item" style="border-color:var(--dark4); cursor:default;">
-          <span style="color:var(--silver);">🤝 Referral Discount — Refer a client who books and get <strong style="color:var(--white);">$30 back</strong>.</span>
+        <div class="referral-line">
+          <span>🤝 Referral Discount — Refer a client who books and get <strong>$20 back</strong>.</span>
         </div>
       </div>
     </div>
@@ -710,23 +824,21 @@
               <label>Service</label>
               <select name="service">
                 <option value="" disabled selected>Select a package</option>
-                <optgroup label="Photography"><option>Photography — Basic ($150)</option><option>Photography — Standard ($275)</option><option>Photography — Extended ($425)</option><option>Photography — Full Day ($600)</option></optgroup>
-                <optgroup label="Videography"><option>Videography — Short-Form ($200)</option><option>Videography — Standard ($350)</option><option>Videography — Premium ($550)</option><option>Videography — Brand Video ($900)</option></optgroup>
-                <optgroup label="Photo + Video"><option>Combo — Starter ($300)</option><option>Combo — Event ($500)</option><option>Combo — Business ($850)</option><option>Combo — Premium Brand ($1,200)</option></optgroup>
-                <optgroup label="Editing Only"><option>Editing — Quick Cut ($75)</option><option>Editing — Standard ($150)</option><option>Editing — Advanced ($250)</option><option>Editing — Premium ($350+)</option></optgroup>
-                <optgroup label="Events"><option>Event — Award Show / Ceremony ($325)</option><option>Event — Wedding ($1,000)</option><option>Event — Party / Social ($175)</option><option>Event — Concert / Live Show ($275)</option></optgroup>
+                <optgroup label="Photography"><option>Photography — Standard ($150–300)</option><option>Photography — Premium ($300–500)</option><option>Photography — Full Day ($500+)</option><option>Photography — Wedding ($1,000+)</option></optgroup>
+                <optgroup label="Videography"><option>Videography — Short-Form ($150–300)</option><option>Videography — Standard ($300–500)</option><option>Videography — Premium ($500–999)</option><option>Videography — Brand Video ($999+)</option></optgroup>
+                <optgroup label="Photo + Video"><option>Photo + Video — Standard ($300–500)</option><option>Photo + Video — Premium ($500–750)</option><option>Photo + Video — Brand ($750–1,000)</option><option>Photo + Video — Premium Brand ($1,000–1,500)</option></optgroup>
+                <optgroup label="Editing"><option>Editing — Quick Cut ($75–100)</option><option>Editing — Standard ($100–199)</option><option>Editing — Advanced ($200–299)</option><option>Editing — Premium ($300–499)</option></optgroup>
                 <option>Custom / Not sure yet</option>
               </select>
             </div>
             <div class="form-group">
               <label>Add-Ons <span style="font-weight:300;color:var(--silver-dim);letter-spacing:0;text-transform:none;font-size:11px;">(select any that apply)</span></label>
               <div class="form-addons">
-                <div class="form-addon-item" onclick="toggleFormAddon(this)" data-addon="Rush Delivery (48hr) +$75"><span>Rush Delivery (48hr)</span><span>+$75</span></div>
-                <div class="form-addon-item" onclick="toggleFormAddon(this)" data-addon="Extra Photos (per 20) +$50"><span>Extra Photos (per 20)</span><span>+$50</span></div>
-                <div class="form-addon-item" onclick="toggleFormAddon(this)" data-addon="Vertical / Reels Cut +$50"><span>Vertical / Reels Cut</span><span>+$50</span></div>
-                <div class="form-addon-item" onclick="toggleFormAddon(this)" data-addon="Same-Day Sneak Peek +$40"><span>Same-Day Sneak Peek</span><span>+$40</span></div>
-                <div class="form-addon-item" onclick="toggleFormAddon(this)" data-addon="Additional Location +$75"><span>Additional Location</span><span>+$75</span></div>
-                <div class="form-addon-item" onclick="toggleFormAddon(this)" data-addon="Licensed Music +$30"><span>Licensed Music</span><span>+$30</span></div>
+                <div class="form-addon-item" onclick="toggleAddon(this)" data-addon="Rush Delivery (48hr)"><span>Rush Delivery (48hr)</span></div>
+                <div class="form-addon-item" onclick="toggleAddon(this)" data-addon="Extra Photos"><span>Extra Photos</span></div>
+                <div class="form-addon-item" onclick="toggleAddon(this)" data-addon="Vertical / Reels Cut"><span>Vertical / Reels Cut</span></div>
+                <div class="form-addon-item" onclick="toggleAddon(this)" data-addon="Additional Location"><span>Additional Location</span></div>
+                <div class="form-addon-item" onclick="toggleAddon(this)" data-addon="Licensed Music"><span>Licensed Music</span></div>
               </div>
             </div>
             <div class="form-group"><label>Project Details</label><textarea name="details" placeholder="Location, vibe, deadline — any details help..."></textarea></div>
@@ -830,37 +942,63 @@
 
     // BOOK PACKAGE — scroll to contact and pre-select the service
     function bookPackage(packageName) {
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      // Switch to the request form
       document.querySelectorAll('.booking-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('booking-request').classList.add('active');
       document.querySelector('.toggle-btn').classList.add('active');
-      // Set the select value after scroll lands
-      setTimeout(function() {
-        var sel = document.querySelector('select[name="service"]');
-        for (var i = 0; i < sel.options.length; i++) {
-          if (sel.options[i].text === packageName) { sel.selectedIndex = i; break; }
-        }
-      }, 600);
+      var sel = document.querySelector('select[name="service"]');
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === packageName) { sel.selectedIndex = i; break; }
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ADDON TOGGLE — highlight selected add-ons and sync to hidden form field
+    // ADD-ONS — services grid and form grid stay in sync; form field gets the list
     function toggleAddon(el) {
-      el.classList.toggle('selected');
-      var selected = Array.from(document.querySelectorAll('.addon-item.selected'))
+      var name = el.dataset.addon;
+      var on = !el.classList.contains('selected');
+      document.querySelectorAll('[data-addon]').forEach(function(a) {
+        if (a.dataset.addon === name) a.classList.toggle('selected', on);
+      });
+      var picked = Array.from(document.querySelectorAll('.form-addon-item.selected'))
         .map(function(a) { return a.dataset.addon; });
       var input = document.getElementById('addons-input');
-      if (input) input.value = selected.join(', ');
+      if (input) input.value = picked.join(', ');
     }
-    // FORM ADDON TOGGLE
-    function toggleFormAddon(el) {
-      el.classList.toggle('selected');
-      var selected = Array.from(document.querySelectorAll('.form-addon-item.selected'))
-        .map(function(a) { return a.dataset.addon; });
-      var input = document.getElementById('addons-input');
-      if (input) input.value = selected.length ? selected.join(', ') : '';
-    }
+    var toggleFormAddon = toggleAddon;
+
+    // SLIDESHOW — arrows, dots, swipe, keyboard
+    (function() {
+      var root = document.getElementById('slideshow');
+      if (!root) return;
+      var slides = root.querySelectorAll('.slide');
+      var track = root.querySelector('.slide-track');
+      var dots = root.querySelectorAll('.slide-dot');
+      var idx = 0;
+      function show(n) {
+        idx = (n + slides.length) % slides.length;
+        track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+        dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
+      }
+      root.querySelector('.prev').addEventListener('click', function() { show(idx - 1); });
+      root.querySelector('.next').addEventListener('click', function() { show(idx + 1); });
+      dots.forEach(function(d, i) { d.addEventListener('click', function() { show(i); }); });
+      var startX = null;
+      root.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, { passive: true });
+      root.addEventListener('touchend', function(e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        startX = null;
+      });
+      document.addEventListener('keydown', function(e) {
+        if (navOpen) return;
+        var r = root.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        if (e.key === 'ArrowLeft') show(idx - 1);
+        if (e.key === 'ArrowRight') show(idx + 1);
+      });
+    })();
 
     // SUBMIT
     function handleSubmit(e){

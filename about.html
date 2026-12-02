@@ -17,7 +17,11 @@
       --dark4:      #2e2e2e;
       --silver:     #d0d0d0;
       --silver-dim: #888888;
-      --white:      #f0f0f0;
+      --white:      #F5F0E8;
+      --gold:       #F2B64A;
+      --gold-hover: #F7C86E;
+      --gold-ink:   #1A1205;
+      --gold-wash:  rgba(242,182,74,0.10);
     }
 
     html { scroll-behavior: smooth; }
@@ -359,6 +363,27 @@
       .hamburger-btn { right: 24px; top: 24px; }
       .home-logo { left: 24px; top: 24px; font-size: 15px; }
     }
+
+    /* ═══ GOLDEN HOUR ACCENTS ═══ */
+    .sec-label, .page-label, .about-label { color: var(--gold); }
+    .home-logo:hover, .client-name:hover, .footer-links a:hover,
+    .nav-overlay-footer a:hover, .contact-item-val:hover { color: var(--gold); }
+    .nav-overlay-link:hover { color: var(--gold); -webkit-text-stroke-color: transparent; }
+    .hamburger-btn:hover { border-color: var(--gold); }
+    .btn-primary, .form-submit { background: var(--gold); color: var(--gold-ink); }
+    .btn-primary:hover, .form-submit:hover { background: var(--gold-hover); }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--white); }
+    .tab-btn.active, .filter-btn.active { color: var(--white); border-bottom-color: var(--gold); }
+    .tab-btn:hover, .filter-btn:hover { color: var(--gold); }
+    .scroll-line { background: linear-gradient(to bottom, var(--gold), transparent); }
+    @media (max-width: 768px) {
+      .nav-overlay-footer { flex-wrap: wrap; justify-content: center; gap: 14px 28px; padding: 0 24px; left: 0; right: 0; }
+      .nav-overlay-footer a { letter-spacing: 2px; }
+    }
+
+    .client-card:hover { background: var(--dark3); box-shadow: inset 0 0 0 1px var(--gold); }
+    .stat-number { color: var(--gold); }
+    .about-photo-corner { border-color: rgba(242,182,74,0.45); }
   </style>
 </head>
 <body>
@@ -392,7 +417,7 @@
         <p class="about-label">The Person Behind The Lens</p>
         <h1 class="about-title">ABOUT</h1>
         <div class="about-rule"></div>
-        <p class="about-tagline">18-year-old videographer, photographer, and editor from Floyd, VA — creating cinematic work for brands, projects, and events.</p>
+        <p class="about-tagline">18-year-old photographer, videographer, and editor from Floyd, VA — creating cinematic work for brands, projects, and events.</p>
       </div>
       <div class="about-photo-wrap">
         <div class="about-photo">
@@ -411,7 +436,7 @@
         <h2 class="sec-title">THE STORY</h2>
         <div class="sec-rule"></div>
         <div class="story-body">
-          <p>Teja Reygle is a 18-year-old videographer, photographer, and editor originally from <strong>Floyd, Virginia</strong>. Growing up surrounded by the mountains and creative community of the New River Valley gave him a strong eye for natural light, storytelling, and the kind of quiet moments that make a shot worth keeping.</p>
+          <p>Teja Reygle is an 18-year-old photographer, videographer, and editor originally from <strong>Floyd, Virginia</strong>. Growing up surrounded by the mountains and creative community of the New River Valley gave him a strong eye for natural light, storytelling, and the kind of quiet moments that make a shot worth keeping.</p>
           <p>With <strong>over 5 years</strong> of editing experience, he developed a deep feel for pacing, music, and color that shapes every project he takes on. That foundation in post-production gives his shooting a deliberate edge — he frames for the edit, not just the moment. His photography and videography work spans brand work, events, nonprofit documentary, and personal projects.</p>
           <p>He shoots on a Lumix S5 with a Sigma 28–70mm f/2.8 and edits in DaVinci Resolve, with a color pipeline built around <strong>V-Log and custom LUTs</strong> for a cinematic, film-adjacent look. The goal on every project is the same — make something that actually feels like something.</p>
         </div>
